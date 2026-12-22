@@ -5,29 +5,26 @@ class LC11_Container_With_Most_Water {
     //LC: 11. Container With Most Water
     public static int maxArea(int[] height) {
 
-        int left=0;
-        int right= height.length-1;
-        int left_max=height[left];
-        int right_max=height[right];
-        int min_of_left_right=Integer.MIN_VALUE;
-        int area_of_water=0;
+        int left = 0;
+        int right = height.length - 1;
+        int max_area=0;
 
-        while(left<right){
-            min_of_left_right=Math.min(left_max,right_max);
-
-
-
-
-
-
+        while(left!=right){
+            int area = Math.min(height[left], height[right]) * (right - left);
+            if(height[left]>height[right]){
+                right --;
+            }else{
+                left++;
+            }
+            max_area=Math.max(area,max_area);
         }
-
-        return 0;
+        return max_area;
     }
+
     public static void main(String[] args) {
-        int[] height = {1,8,6,2,5,4,8,3,7};
+        int[] height = {1, 8, 6, 2, 5, 4, 8, 3, 7};
         int max_water = maxArea(height);
-        System.out.println("final_output->"+ max_water);
+        System.out.println("final_output->" + max_water);
 
     }
 }
